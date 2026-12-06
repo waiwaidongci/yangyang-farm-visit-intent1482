@@ -61,3 +61,58 @@ Content-Type: application/json
     "barn buddy": "goat petting"
   }
 }
+
+###
+
+POST {{base}}/v1/actions/create-comparison-trial
+Content-Type: application/json
+
+{
+  "trial": "weekend",
+  "quota": 2,
+  "sessions": ["sheep-feeding", "canopy-tour"]
+}
+
+###
+
+POST {{base}}/v1/actions/register-trial-family
+Content-Type: application/json
+
+{
+  "trial": "weekend",
+  "family": "family-a",
+  "eligible": ["sheep-feeding", "canopy-tour"]
+}
+
+###
+
+POST {{base}}/v1/actions/hand-recommendation-card
+Content-Type: application/json
+Idempotency-Key: desk-forward-family-a
+
+{
+  "trial": "weekend",
+  "family": "family-a"
+}
+
+###
+
+POST {{base}}/v1/actions/record-trial-response
+Content-Type: application/json
+Idempotency-Key: response-family-a
+
+{
+  "trial": "weekend",
+  "family": "family-a",
+  "answer": "bookmark",
+  "choice": "sheep-feeding"
+}
+
+###
+
+POST {{base}}/v1/actions/read-trial-status
+Content-Type: application/json
+
+{
+  "trial": "weekend"
+}

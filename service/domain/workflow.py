@@ -1,11 +1,12 @@
 """Wire catalog and policy release, event intake and delivery boundaries."""
-from . import catalog, decisions, policy, revisions, signals
+from . import catalog, decisions, policy, revisions, signals, trials
 
 
 def configure(db):
     revisions.configure(db)
     signals.configure(db)
     decisions.configure(db)
+    trials.configure(db)
 
 
 def stage_policy(db, data):
@@ -72,10 +73,23 @@ ACTIONS = {
     "list-decisions": decisions.list_recent,
     "close-decision": lambda db, data: decisions.finish(db, data, policy.DISPOSITIONS),
     "outcome-totals": count_outcomes,
+    "create-comparison-trial": trials.create_trial,
+    "register-trial-family": trials.register_family,
+    "hand-recommendation-card": trials.assign_family,
+    "record-trial-response": trials.record_response,
+    "read-trial-status": trials.trial_status,
 }
 
 ACTIONS.update(policy.EXTRA_ACTIONS)
 
 # Deduplication for the delivery action is handled by its domain identifier and
 # reports stale source generations on retries. Other writes have natural keys.
-REPLAY_ACTIONS = {"record-signal", "stage-catalog", "stage-policy"}
+REPLAY_ACTIONS = {
+    "record-signal",
+    "stage-catalog",
+    "stage-policy",
+    "create-comparison-trial",
+    "register-trial-family",
+    "hand-recommendation-card",
+    "record-trial-response",
+}

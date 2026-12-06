@@ -1,0 +1,149 @@
+[
+  {
+    "action": "create-comparison-trial",
+    "data": {
+      "trial": "weekend",
+      "quota": 2,
+      "sessions": ["sheep-feeding", "canopy-tour"]
+    },
+    "expect": {
+      "quota": 2,
+      "created": true
+    }
+  },
+  {
+    "action": "register-trial-family",
+    "data": {
+      "trial": "weekend",
+      "family": "family-a",
+      "eligible": ["sheep-feeding", "canopy-tour"]
+    },
+    "expect": {
+      "registered": true
+    }
+  },
+  {
+    "action": "register-trial-family",
+    "data": {
+      "trial": "weekend",
+      "family": "family-b",
+      "eligible": ["sheep-feeding", "canopy-tour"]
+    },
+    "expect": {
+      "registered": true
+    }
+  },
+  {
+    "action": "register-trial-family",
+    "data": {
+      "trial": "weekend",
+      "family": "one-session",
+      "eligible": ["sheep-feeding"]
+    },
+    "expect": {
+      "registered": true
+    }
+  },
+  {
+    "action": "hand-recommendation-card",
+    "data": {
+      "trial": "weekend",
+      "family": "family-a"
+    },
+    "expect": {
+      "pair": 1,
+      "arm": "forward",
+      "order": "forward",
+      "sessions": ["sheep-feeding", "canopy-tour"],
+      "inserted": true
+    }
+  },
+  {
+    "action": "hand-recommendation-card",
+    "data": {
+      "trial": "weekend",
+      "family": "family-b"
+    },
+    "expect": {
+      "pair": 1,
+      "arm": "reverse",
+      "order": "reverse",
+      "sessions": ["canopy-tour", "sheep-feeding"],
+      "inserted": true
+    }
+  },
+  {
+    "action": "hand-recommendation-card",
+    "data": {
+      "trial": "weekend",
+      "family": "one-session"
+    },
+    "error": 422
+  },
+  {
+    "action": "hand-recommendation-card",
+    "data": {
+      "trial": "weekend",
+      "family": "family-a"
+    },
+    "expect": {
+      "pair": 1,
+      "arm": "forward",
+      "inserted": false
+    }
+  },
+  {
+    "action": "record-trial-response",
+    "data": {
+      "trial": "weekend",
+      "family": "family-a",
+      "answer": "bookmark",
+      "choice": "sheep-feeding"
+    },
+    "expect": {
+      "pair_counted": false,
+      "inserted": true
+    }
+  },
+  {
+    "action": "record-trial-response",
+    "data": {
+      "trial": "weekend",
+      "family": "family-b",
+      "answer": "decline"
+    },
+    "expect": {
+      "pair_counted": true,
+      "inserted": true
+    }
+  },
+  {
+    "action": "record-trial-response",
+    "data": {
+      "trial": "weekend",
+      "family": "family-a",
+      "answer": "bookmark",
+      "choice": "sheep-feeding"
+    },
+    "expect": {
+      "pair_counted": true,
+      "inserted": false
+    }
+  },
+  {
+    "action": "read-trial-status",
+    "data": {
+      "trial": "weekend"
+    },
+    "expect": {
+      "pairs_counted": 1,
+      "pairs_waiting": [],
+      "arms_needing_family": ["forward", "reverse"],
+      "tally": {
+        "sheep-feeding": 1,
+        "canopy-tour": 0,
+        "declined": 1
+      }
+    }
+  }
+]
